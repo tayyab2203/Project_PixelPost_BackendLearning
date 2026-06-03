@@ -12,19 +12,19 @@ const app = express();
 const corsOptions = {
   origin: [
     "http://localhost:3000",
-    "https://project-pixel-frontend.vercel.app/create-post",
     "http://localhost:5173",
+    "https://project-pixel-frontend.vercel.app"
   ],
   credentials: true,
 };
 app.use(cors(corsOptions));
 // This will allow our frontend application running on different origins to access our backend API without any CORS issues.
 
+// Increase request size limits for file uploads
+app.use(express.json({ limit: '50mb' }));
+app.use(express.urlencoded({ limit: '50mb', extended: true }));
 
-// Middleware to parse JSON bodies
-app.use(express.json()); //ye middleware raw data ko json me convert krta hai
-
-const upload = multer({storage: multer.memoryStorage()}); // This will store the uploaded file in memory as a buffer
+const upload = multer({storage: multer.memoryStorage(), limits: { fileSize: 50 * 1024 * 1024 }}); // This will store the uploaded file in memory as a buffer
 
 //upload.single("image") means we are expecting a single file upload with the field name "image" in the form data
 app.post("/create-post", upload.single("image"), async(req, res) => {
