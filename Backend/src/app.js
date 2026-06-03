@@ -7,8 +7,18 @@ const cors = require("cors");
 
 
 const app = express();
-app.use(cors());
-// This will allow our frontend application running on a different origin (like http://localhost:3000) to access our backend API without any CORS issues. It will add the necessary CORS headers to the responses from our backend, allowing cross-origin requests from the frontend.
+
+// Configure CORS for production
+const corsOptions = {
+  origin: [
+    "http://localhost:3000",
+    "http://localhost:5173",
+    "https://project-pixel-frontend.vercel.app"
+  ],
+  credentials: true,
+};
+app.use(cors(corsOptions));
+// This will allow our frontend application running on different origins to access our backend API without any CORS issues.
 
 
 // Middleware to parse JSON bodies
