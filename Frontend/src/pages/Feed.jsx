@@ -30,7 +30,7 @@ const Feed = () => {
       {/* <button onClick={() => (window.location.href = "/create-post")}>
         Create Post{" "}
       </button> */}
-      <button onClick={() => window.location.href = '/Create-post'}>create Post</button>
+      <button onClick={() => window.location.href = '/create-post'}>create Post</button>
 
       {posts.length > 0 ? (
         posts.map((post) => (
