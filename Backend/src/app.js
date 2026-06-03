@@ -12,8 +12,8 @@ const app = express();
 const corsOptions = {
   origin: [
     "http://localhost:3000",
+    "https://project-pixel-frontend.vercel.app",
     "http://localhost:5173",
-    "https://project-pixel-frontend.vercel.app"
   ],
   credentials: true,
 };
