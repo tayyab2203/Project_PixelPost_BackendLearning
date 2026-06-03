@@ -18,8 +18,6 @@ async function connectDB(){
 
     try {
         const conn = await mongoose.connect(uri, {
-            useNewUrlParser: true,
-            useUnifiedTopology: true,
             serverSelectionTimeoutMS: 10000,
         });
         console.log("Connected to MongoDB");

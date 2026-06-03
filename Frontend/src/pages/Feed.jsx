@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
+
 const Feed = () => {
   const [posts, setPosts] = useState([
     {
@@ -18,7 +20,7 @@ const Feed = () => {
         // And for development, use this backend url
         // http://localhost:3000/create-post
     axios
-      .get("https://project-pixel-post-backend-learning.vercel.app/posts")
+      .get(`${API_URL}/posts`)
       .then((res) => {
         console.log(res.data);
         setPosts(res.data.posts);

@@ -2,6 +2,8 @@ import React from 'react'
 
 import axios from 'axios'
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
+
 const compressImage = (file, maxWidth = 1200, quality = 0.75) => {
   return new Promise((resolve, reject) => {
     const image = new Image()
@@ -61,7 +63,7 @@ const CreatePost = () => {
           }
         }
 
-        axios.post('https://project-pixel-post-backend-learning.vercel.app/create-post', formData).then(res => {
+        axios.post(`${API_URL}/create-post`, formData).then(res => {
             console.log(res.data);
             alert("Post created successfully");
             form.reset()
