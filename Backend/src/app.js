@@ -51,5 +51,16 @@ app.get("/posts", async (req, res)=>{
     })
 })
 
+// Simple healthcheck route to verify the app is running and CORS is applied
+app.get('/health', (req, res) => {
+    res.status(200).json({ status: 'ok' });
+});
+
+// Global error handler so errors return JSON (helps debugging and keeps CORS headers)
+app.use((err, req, res, next) => {
+    console.error(err);
+    res.status(500).json({ error: 'Internal Server Error' });
+});
+
 
 module.exports = app;
