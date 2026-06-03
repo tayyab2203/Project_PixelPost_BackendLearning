@@ -1,6 +1,7 @@
 const express = require("express");
 const multer = require("multer");
 const mongoose = require("mongoose");
+const connectDB = require("./db/db");
 const uploadFile = require("./services/storage.service");
 const postModel = require("./models/post.model");
 
