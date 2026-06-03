@@ -12,8 +12,13 @@ const Feed = () => {
   ]);
 
   useEffect(() => {
+     // for production, use this backendurl
+        // https://project-pixel-post-backend-learning.vercel.app/create-post
+
+        // And for development, use this backend url
+        // http://localhost:3000/create-post
     axios
-      .get("http://localhost:3000/posts")
+      .get("https://project-pixel-post-backend-learning.vercel.app/posts")
       .then((res) => {
         console.log(res.data);
         setPosts(res.data.posts);

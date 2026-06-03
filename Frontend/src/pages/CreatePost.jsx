@@ -7,8 +7,13 @@ const CreatePost = () => {
     const handleSubmit = async (e) => {
         e.preventDefault(); // ye is liye krte hai taki form submit hone ke baad page reload na ho
         const formData = new FormData(e.target);
+        
+        // for production, use this backendurl
+        // https://project-pixel-post-backend-learning.vercel.app/create-post
 
-        axios.post('http://localhost:3000/create-post', formData).then(res => {
+        // And for development, use this backend url
+        // http://localhost:3000/create-post
+        axios.post('https://project-pixel-post-backend-learning.vercel.app/create-post', formData).then(res => {
             console.log(res.data);
             alert("Post created successfully");
         }).catch(err => {
