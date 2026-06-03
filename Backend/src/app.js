@@ -1,5 +1,6 @@
 const express = require("express");
 const multer = require("multer");
+const mongoose = require("mongoose");
 const uploadFile = require("./services/storage.service");
 const postModel = require("./models/post.model");
 
@@ -27,7 +28,17 @@ app.use(express.urlencoded({ limit: '50mb', extended: true }));
 const upload = multer({storage: multer.memoryStorage(), limits: { fileSize: 50 * 1024 * 1024 }}); // This will store the uploaded file in memory as a buffer
 
 //upload.single("image") means we are expecting a single file upload with the field name "image" in the form data
-app.post("/create-post", upload.single("image"), async(req, res) => {
+const ensureDbConnected = (req, res, next) => {
+    if (mongoose.connection.readyState !== 1) {
+        return res.status(503).json({
+            error: 'Database not connected',
+            db_state: mongoose.connection.readyState,
+        });
+    }
+    next();
+};
+
+app.post("/create-post", upload.single("image"), ensureDbConnected, async(req, res) => {
     console.log(req.body);
     console.log(req.file); // This will contain the uploaded file information and buffer
 
@@ -43,7 +54,7 @@ app.post("/create-post", upload.single("image"), async(req, res) => {
     })
 })
 
-app.get("/posts", async (req, res)=>{
+app.get("/posts", ensureDbConnected, async (req, res)=>{
     const posts = await postModel.find(); // This will fetch all the posts from the database
     return res.status(200).json({
         message: "Posts fetched successfully",
@@ -53,7 +64,10 @@ app.get("/posts", async (req, res)=>{
 
 // Simple healthcheck route to verify the app is running and CORS is applied
 app.get('/health', (req, res) => {
-    res.status(200).json({ status: 'ok' });
+    res.status(200).json({
+      status: 'ok',
+      db_state: mongoose.connection.readyState,
+    });
 });
 
 // Global error handler so errors return JSON (helps debugging and keeps CORS headers)
