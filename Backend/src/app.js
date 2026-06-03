@@ -38,29 +38,67 @@ const ensureDbConnected = (req, res, next) => {
     next();
 };
 
-app.post("/create-post", upload.single("image"), ensureDbConnected, async(req, res) => {
-    console.log(req.body);
-    console.log(req.file); // This will contain the uploaded file information and buffer
+// app.post("/create-post", upload.single("image"), ensureDbConnected, async(req, res) => {
+//     console.log(req.body);
+//     console.log(req.file); // This will contain the uploaded file information and buffer
 
-    const result = await uploadFile(req.file.buffer); // We are passing the file buffer to the uploadFile function to upload it to ImageKit
+//     const result = await uploadFile(req.file.buffer); // We are passing the file buffer to the uploadFile function to upload it to ImageKit
 
-    const post = await postModel.create({
-        image: result.url, // We are storing the URL of the uploaded image in the database
-        caption: req.body.caption, // We are storing the caption from the request body in the database
-    })
-    return res.status(201).json({
-        message: "Post created successfully",
-        post,
-    })
-})
+//     const post = await postModel.create({
+//         image: result.url, // We are storing the URL of the uploaded image in the database
+//         caption: req.body.caption, // We are storing the caption from the request body in the database
+//     })
+//     return res.status(201).json({
+//         message: "Post created successfully",
+//         post,
+//     })
+// })
 
-app.get("/posts", ensureDbConnected, async (req, res)=>{
-    const posts = await postModel.find(); // This will fetch all the posts from the database
-    return res.status(200).json({
-        message: "Posts fetched successfully",
-        posts,
-    })
-})
+app.post("/create-post", upload.single("image"), async (req, res) => {
+    try {
+        await connectDB(); // 🔥 ADD THIS
+
+        const result = await uploadFile(req.file.buffer);
+
+        const post = await postModel.create({
+            image: result.url,
+            caption: req.body.caption,
+        });
+
+        res.status(201).json({
+            message: "Post created successfully",
+            post,
+        });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: error.message });
+    }
+});
+// app.get("/posts", ensureDbConnected, async (req, res)=>{
+//     const posts = await postModel.find(); // This will fetch all the posts from the database
+//     return res.status(200).json({
+//         message: "Posts fetched successfully",
+//         posts,
+//     })
+// })
+
+app.get("/posts", async (req, res) => {
+    try {
+        await connectDB(); // 🔥 ADD THIS
+
+        const posts = await postModel.find();
+
+        res.status(200).json({
+            message: "Posts fetched successfully",
+            posts,
+        });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: error.message });
+    }
+});
 
 // Simple healthcheck route to verify the app is running and CORS is applied
 app.get('/health', (req, res) => {
