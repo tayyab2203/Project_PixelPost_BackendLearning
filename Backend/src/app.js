@@ -3,8 +3,13 @@ const multer = require("multer");
 const uploadFile = require("./services/storage.service");
 const postModel = require("./models/post.model");
 
+const cors = require("cors");
+
 
 const app = express();
+app.use(cors());
+// This will allow our frontend application running on a different origin (like http://localhost:3000) to access our backend API without any CORS issues. It will add the necessary CORS headers to the responses from our backend, allowing cross-origin requests from the frontend.
+
 
 // Middleware to parse JSON bodies
 app.use(express.json()); //ye middleware raw data ko json me convert krta hai
